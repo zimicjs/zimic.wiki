@@ -1,6 +1,6 @@
 **© [Zimic](https://github.com/zimicjs)**<br> [npm](https://www.npmjs.com/package/zimic) |
 [Docs](https://github.com/zimicjs/zimic/wiki) | [Issues](https://github.com/zimicjs/zimic/issues) |
-[Examples](https://github.com/zimicjs/zimic/tree/v0.9.0/examples/README.md) | [Roadmap](https://github.com/orgs/zimicjs/projects/1/views/5)
+[Examples](https://github.com/zimicjs/zimic/tree/v0.9.1/examples/README.md) | [Roadmap](https://github.com/orgs/zimicjs/projects/1/views/5)
 
 Help us improve these docs!<br> [Report an issue](https://github.com/zimicjs/zimic/issues) or
-[edit on GitHub](https://github.com/zimicjs/zimic/tree/v0.9.0/docs/wiki).
+[edit on GitHub](https://github.com/zimicjs/zimic/tree/v0.9.1/docs/wiki).

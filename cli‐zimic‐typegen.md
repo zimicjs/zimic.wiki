@@ -15,7 +15,7 @@ errors and keep your types consistent with specifications, such as [OpenAPI](htt
 
 ## `zimic typegen openapi`
 
-Generate types from an [OpenAPI 3](https://swagger.io/specification) schema.
+Generate types from an [OpenAPI v3](https://swagger.io/specification) schema.
 
 ```
 zimic typegen openapi <input>
@@ -81,7 +81,7 @@ const interceptor = httpInterceptor.create<MyServiceSchema>({
 });
 ```
 
-Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/v0.9.0/examples/with-openapi-typegen) demonstrates how to use `zimic typegen openapi` to
+Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/v0.9.1/examples/with-openapi-typegen) demonstrates how to use `zimic typegen openapi` to
 generate types and use them in your application and interceptors.
 
 ### `zimic typegen openapi` comments
