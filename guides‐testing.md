@@ -13,8 +13,8 @@ your mocks.
   runner and the application run in separate processes. In this case, you **do need** to manage concurrency and racing
   conditions between test workers. This can be done by either:
   1. Applying your mocks to the interceptor server before your application and tests start. See
-     [Next.js App Router - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.11.1/examples/with-next-js-app/README.md#loading-mocks) and
-     [Playwright - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.11.1/examples/with-playwright/README.md#loading-mocks) as examples.
+     [Next.js App Router - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.12.0/examples/with-next-js-app/README.md#loading-mocks) and
+     [Playwright - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.12.0/examples/with-playwright/README.md#loading-mocks) as examples.
   2. Using a [path discriminator](api‐zimic‐interceptor‐http#path-discriminators-in-remote-http-interceptors) when
      creating interceptors in your test workers.
 
@@ -28,53 +28,88 @@ An example using a [Jest](https://jestjs.io)/[Vitest](https://vitest.dev) API:
 <table><tr><td width="900px" valign="top"><details open><summary><b>Using local interceptors</b></summary>
 
 ```ts
-// Your interceptors
 import myInterceptor from './interceptors/myInterceptor';
 import myOtherInterceptor from './interceptors/myOtherInterceptor';
 
+// Your interceptors
+const interceptors = [myInterceptor, myOtherInterceptor];
+
 // Start intercepting requests
 beforeAll(async () => {
-  await myInterceptor.start();
-  await myOtherInterceptor.start();
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      await interceptor.start();
+    }),
+  );
 });
 
-// Clear interceptors so that no tests affect each other
+beforeEach(() => {
+  for (const interceptor of interceptors) {
+    // Clear interceptors so that no tests affect each other
+    interceptor.clear();
+  }
+});
+
 afterEach(() => {
-  myInterceptor.clear();
-  myOtherInterceptor.clear();
+  for (const interceptor of interceptors) {
+    // Check that all expected requests were made
+    interceptor.checkTimes();
+  }
 });
 
 // Stop intercepting requests
 afterAll(async () => {
-  await myInterceptor.stop();
-  await myOtherInterceptor.stop();
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      await interceptor.stop();
+    }),
+  );
 });
 ```
 
 </details></td></tr><tr></tr><tr><td width="900px" valign="top"><details open><summary><b>Using remote interceptors</b></summary>
 
 ```ts
-// Your interceptors
 import myInterceptor from './interceptors/myInterceptor';
 import myOtherInterceptor from './interceptors/myOtherInterceptor';
 
+// Your interceptors
+const interceptors = [myInterceptor, myOtherInterceptor];
+
 // Start intercepting requests
 beforeAll(async () => {
-  await myInterceptor.start();
-  await myOtherInterceptor.start();
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      await interceptor.start();
+    }),
+  );
 });
 
-// Clear all interceptors so that no tests affect each other
-afterEach(async () => {
-  // Important: clearing remote interceptors is asynchronous
-  await myInterceptor.clear();
-  await myOtherInterceptor.clear();
+beforeEach(() => {
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      // Clear interceptors so that no tests affect each other
+      await interceptor.clear();
+    }),
+  );
+});
+
+afterEach(() => {
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      // Check that all expected requests were made
+      await interceptor.checkTimes();
+    }),
+  );
 });
 
 // Stop intercepting requests
 afterAll(async () => {
-  await myInterceptor.stop();
-  await myOtherInterceptor.stop();
+  await Promise.all(
+    interceptors.map(async (interceptor) => {
+      await interceptor.stop();
+    }),
+  );
 });
 ```
 
