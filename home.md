@@ -152,7 +152,7 @@ afterAll(async () => {
 
 // Enjoy mocking!
 test('example', async () => {
-  const users: User[] = [{ username: 'diego-aquino' }];
+  const users: User[] = [{ username: 'my-user' }];
 
   // 7. Declare your mocks
   // https://bit.ly/zimic-interceptor-http#http-interceptormethodpath
@@ -253,7 +253,7 @@ application, so no parts of your application code are skipped and you can get mo
 
 ## Examples
 
-Visit our [examples](https://github.com/zimicjs/zimic/tree/v0.12.0/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
+Visit our [examples](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
 cases!
 
 ## Changelog
