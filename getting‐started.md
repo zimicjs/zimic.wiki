@@ -98,8 +98,8 @@ Zimic interceptors support two types of execution: `local` and `remote`.
 When an interceptor is `local`, Zimic uses [MSW](https://github.com/mswjs/msw) to intercept requests _in the same
 process_ as your application. This is the simplest way to start mocking requests and does not require any server setup.
 
-Our [Vitest](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md#jest), and
-[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md#nextjs) examples use local interceptors.
+Our [Vitest](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md#jest), and
+[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md#nextjs) examples use local interceptors.
 
 #### When to use local HTTP interceptors
 
@@ -119,7 +119,7 @@ When an interceptor is `remote`, Zimic uses a dedicated local [interceptor serve
 This opens up more possibilities for mocking, such as handling requests from multiple applications. It is also more
 robust because it uses a regular HTTP server and does not depend on local interception algorithms.
 
-Our [Playwright](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md#nextjs) examples
+Our [Playwright](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md#nextjs) examples
 use remote interceptors.
 
 #### When to use remote HTTP interceptors
@@ -153,7 +153,7 @@ use remote interceptors.
    import { type HttpSchema } from 'zimic/http';
    import { httpInterceptor } from 'zimic/interceptor/http';
 
-   // Declare your types
+   // Declare your types:
    interface User {
      username: string;
    }
@@ -163,7 +163,7 @@ use remote interceptors.
      message: string;
    }
 
-   // Declare your HTTP schema
+   // Declare your HTTP schema:
    // https://bit.ly/zimic-interceptor-http-schemas
    type MySchema = HttpSchema<{
      '/users': {
@@ -206,7 +206,7 @@ use remote interceptors.
      };
    }>;
 
-   // Create your interceptor
+   // Create your interceptor:
    // https://bit.ly/zimic-interceptor-http#httpinterceptorcreateoptions
    const myInterceptor = httpInterceptor.create<MySchema>({
      type: 'local',
@@ -231,7 +231,7 @@ use remote interceptors.
      message: string;
    }
 
-   // Declare your HTTP schema
+   // Declare your HTTP schema:
    // https://bit.ly/zimic-interceptor-http-schemas
    type MySchema = HttpSchema<{
      '/users': {
@@ -274,7 +274,7 @@ use remote interceptors.
      };
    }>;
 
-   // Create your interceptor
+   // Create your interceptor:
    // https://bit.ly/zimic-interceptor-http#httpinterceptorcreateoptions
    const myInterceptor = httpInterceptor.create<MySchema>({
      type: 'remote',
@@ -299,25 +299,25 @@ use remote interceptors.
    ```ts
    // https://bit.ly/zimic-guides-testing
    beforeAll(async () => {
-     // Start intercepting requests
+     // Start intercepting requests:
      // https://bit.ly/zimic-interceptor-http#http-interceptorstart
      await myInterceptor.start();
    });
 
    beforeEach(() => {
-     // Clear interceptors so that no tests affect each other
+     // Clear interceptors so that no tests affect each other:
      // https://bit.ly/zimic-interceptor-http#http-interceptorclear
      myInterceptor.clear();
    });
 
    afterEach(() => {
-     // Check that all expected requests were made
+     // Check that all expected requests were made:
      // https://bit.ly/zimic-interceptor-http#http-interceptorchecktimes
      myInterceptor.checkTimes();
    });
 
    afterAll(async () => {
-     // Stop intercepting requests
+     // Stop intercepting requests:
      // https://bit.ly/zimic-interceptor-http#http-interceptorstop
      await myInterceptor.stop();
    });
@@ -328,25 +328,25 @@ use remote interceptors.
    ```ts
    // https://bit.ly/zimic-guides-testing
    beforeAll(async () => {
-     // Start intercepting requests
+     // Start intercepting requests:
      // https://bit.ly/zimic-interceptor-http#http-interceptorstart
      await myInterceptor.start();
    });
 
    beforeEach(() => {
-     // Clear interceptors so that no tests affect each other
+     // Clear interceptors so that no tests affect each other:
      // https://bit.ly/zimic-interceptor-http#http-interceptorclear
      await myInterceptor.clear();
    });
 
    afterEach(() => {
-     // Check that all expected requests were made
+     // Check that all expected requests were made:
      // https://bit.ly/zimic-interceptor-http#http-interceptorchecktimes
      await myInterceptor.checkTimes();
    });
 
    afterAll(async () => {
-     // Stop intercepting requests
+     // Stop intercepting requests:
      // https://bit.ly/zimic-interceptor-http#http-interceptorstop
      await myInterceptor.stop();
    });
@@ -367,44 +367,44 @@ use remote interceptors.
    test('example', async () => {
      const users: User[] = [{ username: 'my-user' }];
 
-     // Declare your mocks
+     // Declare your mocks:
      // https://bit.ly/zimic-interceptor-http#http-interceptormethodpath
      const myHandler = myInterceptor
        .get('/users')
-       // Use restrictions to make declarative assertions and narrow down your mocks
+       // Use restrictions to make declarative assertions and narrow down your mocks:
        // https://bit.ly/zimic-interceptor-http#http-handlerwithrestriction
        .with({
          headers: { authorization: 'Bearer my-token' },
-         searchParams: { username: 'diego' },
+         searchParams: { username: 'my' },
        })
-       // Respond with your mock data
+       // Respond with your mock data:
        // https://bit.ly/zimic-interceptor-http#http-handlerresponddeclaration
        .respond({
          status: 200,
          body: users,
        })
+       // Define how many requests you expect your application to make:
+       // https://bit.ly/zimic-interceptor-http#http-handlertimes
        .times(1);
 
-     // Run your application and make requests
+     // Run your application and make requests:
      // ...
 
-     // NOTE: The following lines are for demonstration purposes and not mandatory,
-     // because they are automatically checked by the `with` and `times` calls we
-     // used above. Requests not matching the restrictions or exceeding the number
-     // of times will cause warnings and not be intercepted by default.
-
-     // If you are not using `with` or `times`, asserting the requests manually is
-     // a good practice:
-
-     // Check the requests you expect
+     // Check the requests you expect:
      // https://bit.ly/zimic-interceptor-http#http-handlerrequests
+     //
+     // NOTE: The code below checks the requests manually. This is optional in this
+     // example because the `with` and `times` calls act as a declarative validation,
+     // meaning that exactly one request is expected with specific data. If fewer or
+     // more requests are received, the test will fail when `myInterceptor.checkTimes()`
+     // is called in the `afterEach` hook.
      const requests = myHandler.requests();
      expect(requests).toHaveLength(1);
 
      expect(requests[0].headers.get('authorization')).toBe('Bearer my-token');
 
      expect(requests[0].searchParams.size).toBe(1);
-     expect(requests[0].searchParams.get('username')).toBe('diego');
+     expect(requests[0].searchParams.get('username')).toBe('my');
 
      expect(requests[0].body).toBe(null);
    });
@@ -416,44 +416,44 @@ use remote interceptors.
    test('example', async () => {
      const users: User[] = [{ username: 'my-user' }];
 
-     // Declare your mocks
+     // Declare your mocks:
      // https://bit.ly/zimic-interceptor-http#http-interceptormethodpath
      const myHandler = await myInterceptor
        .get('/users')
-       // Use restrictions to make declarative assertions and narrow down your mocks
+       // Use restrictions to make declarative assertions and narrow down your mocks:
        // https://bit.ly/zimic-interceptor-http#http-handlerwithrestriction
        .with({
          headers: { authorization: 'Bearer my-token' },
-         searchParams: { username: 'diego' },
+         searchParams: { username: 'my' },
        })
-       // Respond with your mock data
+       // Respond with your mock data:
        // https://bit.ly/zimic-interceptor-http#http-handlerresponddeclaration
        .respond({
          status: 200,
          body: users,
        })
+       // Define how many requests you expect your application to make:
+       // https://bit.ly/zimic-interceptor-http#http-handlertimes
        .times(1);
 
-     // Run your application and make requests
+     // Run your application and make requests:
      // ...
 
-     // NOTE: The following lines are for demonstration purposes and not mandatory,
-     // because they are automatically checked by the `with` and `times` calls we
-     // used above. Requests not matching the restrictions or exceeding the number
-     // of times will cause warnings and not be intercepted by default.
-
-     // If you are not using `with` or `times`, asserting the requests manually is
-     // a good practice:
-
-     // Check the requests you expect
+     // Check the requests you expect:
      // https://bit.ly/zimic-interceptor-http#http-handlerrequests
+     //
+     // NOTE: The code below checks the requests manually. This is optional in this
+     // example because the `with` and `times` calls act as a declarative validation,
+     // meaning that exactly one request is expected with specific data. If fewer or
+     // more requests are received, the test will fail when `myInterceptor.checkTimes()`
+     // is called in the `afterEach` hook.
      const requests = await myHandler.requests();
      expect(requests).toHaveLength(1);
 
      expect(requests[0].headers.get('authorization')).toBe('Bearer my-token');
 
      expect(requests[0].searchParams.size).toBe(1);
-     expect(requests[0].searchParams.get('username')).toBe('diego');
+     expect(requests[0].searchParams.get('username')).toBe('my');
 
      expect(requests[0].body).toBe(null);
    });
@@ -463,7 +463,7 @@ use remote interceptors.
 
 ## 6. Next steps
 
-- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/v0.12.1/examples/README.md) and [testing guide](guides‐testing).
+- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/v0.12.2/examples/README.md) and [testing guide](guides‐testing).
 
 - Check out the [API reference](api‐zimic):
 
