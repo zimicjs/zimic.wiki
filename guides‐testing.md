@@ -13,8 +13,8 @@ your mocks.
   runner and the application run in separate processes. In this case, you **do need** to manage concurrency and racing
   conditions between test workers. This can be done by either:
   1. Applying your mocks to the interceptor server before your application and tests start. See
-     [Next.js App Router - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/with-next-js-app/README.md#loading-mocks) and
-     [Playwright - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/with-playwright/README.md#loading-mocks) as examples.
+     [Next.js App Router - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/with-next-js-app/README.md#loading-mocks) and
+     [Playwright - Loading mocks](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/with-playwright/README.md#loading-mocks) as examples.
   2. Using a [path discriminator](api‐zimic‐interceptor‐http#path-discriminators-in-remote-http-interceptors) when
      creating interceptors in your test workers.
 

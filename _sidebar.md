@@ -15,12 +15,12 @@
 
 ---
 
-- [Examples](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md)
-  - [With Vitest](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md#vitest)
-  - [With Jest](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md#jest)
-  - [With Playwright](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md#playwright)
-  - [With Next.js](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md#nextjs)
-  - [With type generation](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md#type-generation)
+- [Examples](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md)
+  - [With Vitest](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md#vitest)
+  - [With Jest](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md#jest)
+  - [With Playwright](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md#playwright)
+  - [With Next.js](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md#nextjs)
+  - [With type generation](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md#type-generation)
 - Guides
   - [Testing](guides‐testing)
 

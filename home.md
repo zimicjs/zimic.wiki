@@ -260,7 +260,7 @@ application, so no parts of your application code are skipped and you can get mo
 
 ## Examples
 
-Visit our [examples](https://github.com/zimicjs/zimic/tree/v0.13.0/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
+Visit our [examples](https://github.com/zimicjs/zimic/tree/v0.13.1/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
 cases!
 
 ## Changelog
