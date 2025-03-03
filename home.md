@@ -60,7 +60,7 @@ Zimic is a set of lightweight, thoroughly tested, TypeScript-first HTTP integrat
 >
 > :seedling: This library is in **beta**.
 
-[`@zimic/http`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.1/packages/zimic-http) is a collection of type-safe utilities to handle HTTP requests and responses,
+[`@zimic/http`](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/packages/zimic-http) is a collection of type-safe utilities to handle HTTP requests and responses,
 including headers, search params, and form data.
 
 - :star: **HTTP schemas and typegen**: Declare the structure of your HTTP endpoints as a TypeScript
@@ -84,7 +84,7 @@ including headers, search params, and form data.
 >
 > :construction: This library is **experimental**.
 
-[`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.1/packages/zimic-fetch) is a minimal (1 kB minified and gzipped), zero-dependency, and type-safe
+[`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/packages/zimic-fetch) is a minimal (1 kB minified and gzipped), zero-dependency, and type-safe
 `fetch`-like API client.
 
 - :sparkles: **Type-safe `fetch`**: Create a type-safe
@@ -107,7 +107,7 @@ including headers, search params, and form data.
 >
 > :seedling: This library is in **beta**.
 
-[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.1/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
+[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
 HTTP requests.
 
 - :globe_with_meridians: **HTTP interceptors**: Intercept HTTP requests and return mock responses. Use
@@ -143,7 +143,7 @@ HTTP requests.
 
 ## Examples
 
-Visit our [examples](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.1/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
+Visit our [examples](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md) to see how to use Zimic with popular frameworks, libraries, and use
 cases.
 
 ## Changelog
@@ -152,4 +152,4 @@ The changelog is available on our [GitHub Releases](https://github.com/zimicjs/z
 
 ## Contributing
 
-Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.1/CONTRIBUTING.md) to get started!
+Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/CONTRIBUTING.md) to get started!
