@@ -1,4 +1,4 @@
-# `zimic/interceptor/server` - API reference <!-- omit from toc -->
+# `@zimic/interceptor/server` - API reference <!-- omit from toc -->
 
 ## Contents <!-- omit from toc -->
 
@@ -7,7 +7,7 @@
 
 ---
 
-`zimic/interceptor/server` exports resources to manage interceptor servers programmatically. Even though we recommend
+`@zimic/interceptor/server` exports resources to manage interceptor servers programmatically. Even though we recommend
 using the [`zimic-interceptor server` CLI](cli‐zimic‐server), this is still a valid alternative for more advanced use
 cases.
 
@@ -37,7 +37,7 @@ process.exit(0);
 ```
 
 The helper function `runCommand` is useful to run a shell command in server scripts. The
-[Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#nextjs) and the [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#playwright) examples
+[Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#nextjs) and the [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#playwright) examples
 use this function to run the application after the interceptor server is ready and all mocks are set up.
 
 ## CLI usage

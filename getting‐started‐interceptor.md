@@ -19,7 +19,7 @@
 
 ---
 
-[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
+[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
 HTTP requests.
 
 ## 1. Requirements
@@ -95,8 +95,8 @@ Zimic interceptors support two types of execution: `local` and `remote`.
 When an interceptor is `local`, Zimic uses [MSW](https://github.com/mswjs/msw) to intercept requests _in the same
 process_ as your application. This is the simplest way to start mocking requests and does not require any server setup.
 
-Our [Vitest](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#jest), and
-[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#nextjs) examples use local interceptors.
+Our [Vitest](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#jest), and
+[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#nextjs) examples use local interceptors.
 
 #### When to use local HTTP interceptors
 
@@ -116,7 +116,7 @@ When an interceptor is `remote`, Zimic uses a dedicated local [interceptor serve
 This opens up more possibilities for mocking, such as handling requests from multiple applications. It is also more
 robust because it uses a regular HTTP server and does not depend on local interception algorithms.
 
-Our [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md#nextjs) examples
+Our [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#nextjs) examples
 use remote interceptors.
 
 #### When to use remote HTTP interceptors
@@ -207,7 +207,7 @@ use remote interceptors.
     const interceptor = httpInterceptor.create<Schema>({
       type: 'local',
       baseURL: 'http://localhost:3000',
-      saveRequests: true, // Allow access to `handler.requests()`
+      saveRequests: true, // Allow access to `handler.requests`
     });
     ```
 
@@ -220,7 +220,7 @@ use remote interceptors.
       type: 'remote',
       // The interceptor server is at http://localhost:4000
       baseURL: 'http://localhost:4000/my-service',
-      saveRequests: true, // Allow access to `handler.requests()`
+      saveRequests: true, // Allow access to `handler.requests`
     });
     ```
 
@@ -349,39 +349,18 @@ use remote interceptors.
 
     5.2. After your application made requests, check if they are as you expect:
 
-    <table><tr><td width="900px" valign="top"><details open><summary><b>Using a local interceptor</b></summary>
-
     ```ts
     // Your application makes requests...
 
-    const requests = handler.requests();
-    expect(requests).toHaveLength(1);
+    expect(handler.requests).toHaveLength(1);
 
-    expect(requests[0].headers.get('authorization')).toBe('Bearer my-token');
+    expect(handler.requests[0].headers.get('authorization')).toBe('Bearer my-token');
 
-    expect(requests[0].searchParams.size).toBe(1);
-    expect(requests[0].searchParams.get('username')).toBe('my');
+    expect(handler.requests[0].searchParams.size).toBe(1);
+    expect(handler.requests[0].searchParams.get('username')).toBe('my');
 
-    expect(requests[0].body).toBe(null);
+    expect(handler.requests[0].body).toBe(null);
     ```
-
-    </details></td><td width="900px" valign="top"><details open><summary><b>Using a remote interceptor</b></summary>
-
-    ```ts
-    // Your application makes requests...
-
-    const requests = await handler.requests();
-    expect(requests).toHaveLength(1);
-
-    expect(requests[0].headers.get('authorization')).toBe('Bearer my-token');
-
-    expect(requests[0].searchParams.size).toBe(1);
-    expect(requests[0].searchParams.get('username')).toBe('my');
-
-    expect(requests[0].body).toBe(null);
-    ```
-
-    </details></td></tr></table>
 
     NOTE: The code above checks the requests manually. This is optional in this example because the
     [`with`](api‐zimic‐interceptor‐http#http-handlerwithrestriction) and
@@ -391,7 +370,7 @@ use remote interceptors.
 
 ## 6. Next steps
 
-- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.1/examples/README.md) and [testing guide](guides‐testing‐interceptor).
+- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md) and [testing guide](guides‐testing‐interceptor).
 
 - Check out the API reference:
 
