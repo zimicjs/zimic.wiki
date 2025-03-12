@@ -19,7 +19,7 @@
 
 ---
 
-[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
+[`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
 HTTP requests.
 
 ## 1. Requirements
@@ -95,8 +95,8 @@ Zimic interceptors support two types of execution: `local` and `remote`.
 When an interceptor is `local`, Zimic uses [MSW](https://github.com/mswjs/msw) to intercept requests _in the same
 process_ as your application. This is the simplest way to start mocking requests and does not require any server setup.
 
-Our [Vitest](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#jest), and
-[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#nextjs) examples use local interceptors.
+Our [Vitest](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md#vitest), [Jest](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md#jest), and
+[Next.js Pages Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md#nextjs) examples use local interceptors.
 
 #### When to use local HTTP interceptors
 
@@ -116,7 +116,7 @@ When an interceptor is `remote`, Zimic uses a dedicated local [interceptor serve
 This opens up more possibilities for mocking, such as handling requests from multiple applications. It is also more
 robust because it uses a regular HTTP server and does not depend on local interception algorithms.
 
-Our [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md#nextjs) examples
+Our [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md#playwright) and [Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md#nextjs) examples
 use remote interceptors.
 
 #### When to use remote HTTP interceptors
@@ -370,7 +370,7 @@ use remote interceptors.
 
 ## 6. Next steps
 
-- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/http@0.1.2/examples/README.md) and [testing guide](guides‐testing‐interceptor).
+- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.1.2/examples/README.md) and [testing guide](guides‐testing‐interceptor).
 
 - Check out the API reference:
 
