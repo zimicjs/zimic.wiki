@@ -72,16 +72,16 @@ zimic-http typegen openapi https://example.com/api/openapi.yaml \
 Then, you can use the types in your interceptors:
 
 ```ts
-import { httpInterceptor } from '@zimic/interceptor/http';
+import { createHttpInterceptor } from '@zimic/interceptor/http';
 import { type MyServiceSchema } from './schema';
 
-const interceptor = httpInterceptor.create<MyServiceSchema>({
+const interceptor = createHttpInterceptor<MyServiceSchema>({
   type: 'local',
   baseURL: 'http://localhost:3000',
 });
 ```
 
-Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.15.0/examples/with-openapi-typegen) demonstrates how to use `zimic-http typegen openapi`
+Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/@zimic/http@0.2.0/examples/with-openapi-typegen) demonstrates how to use `zimic-http typegen openapi`
 to generate types and use them in your application and interceptors.
 
 ### `zimic-http typegen openapi` comments
