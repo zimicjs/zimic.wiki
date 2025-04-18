@@ -37,7 +37,7 @@ process.exit(0);
 ```
 
 The helper function `runCommand` is useful to run a shell command in server scripts. The
-[Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.2.2/examples/README.md#nextjs) and the [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/fetch@0.2.2/examples/README.md#playwright) examples
+[Next.js App Router](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.2/examples/README.md#nextjs) and the [Playwright](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.2/examples/README.md#playwright) examples
 use this function to run the application after the interceptor server is ready and all mocks are set up.
 
 ## CLI usage
