@@ -11,7 +11,7 @@
 
 ---
 
-[`@zimic/http`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/packages/zimic-http) is a collection of type-safe utilities to handle HTTP requests and responses,
+[`@zimic/http`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/packages/zimic-http) is a collection of type-safe utilities to handle HTTP requests and responses,
 including headers, search params, and form data.
 
 ## 1. Requirements
@@ -92,7 +92,7 @@ We also canary releases under the tag `canary`, containing the latest features a
            headers: { authorization: string };
            searchParams: {
              query?: string;
-             limit?: `${number}`;
+             limit?: number;
            };
          };
          response: {
@@ -123,14 +123,14 @@ We also canary releases under the tag `canary`, containing the latest features a
 
 ## 4. Next steps
 
-- Check out [`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/packages/zimic-fetch) and [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/packages/zimic-interceptor):
+- Check out [`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/packages/zimic-fetch) and [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/packages/zimic-interceptor):
 
-  - [`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/packages/zimic-fetch) is a minimal (1 kB minified and gzipped), zero-dependency, and
+  - [`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/packages/zimic-fetch) is a minimal (1 kB minified and gzipped), zero-dependency, and
     type-safe `fetch`-like API client. Use your HTTP schema to automatically type your requests and responses.
-  - [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
+  - [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
     HTTP requests. Use your HTTP schema to type your interceptors and create realistic mocks in development and testing.
 
-- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.17.3/examples/README.md).
+- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.0/examples/README.md).
 
 - Check out the API reference:
   - [`HttpHeaders`](api‐zimic‐http#httpheaders)
