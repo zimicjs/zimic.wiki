@@ -1,3 +1,9 @@
+> [!TIP]
+>
+> Zimic's documentation is now available on [zimic.dev](https://zimic.dev/docs/fetch/getting-started)! :tada:
+>
+> Check it out for the latest updates, guides, and documentation.
+
 # `@zimic/fetch` - Getting started <!-- omit from toc -->
 
 ## Contents <!-- omit from toc -->
@@ -11,7 +17,7 @@
 
 ---
 
-[`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.18.0/packages/zimic-fetch) is a minimal (1 kB minified and gzipped), zero-dependency, and type-safe
+[`@zimic/fetch`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.1/packages/zimic-fetch) is a minimal (~2 kB minified and gzipped), zero-dependency, and type-safe
 `fetch`-like API client.
 
 ## 1. Requirements
@@ -149,13 +155,13 @@ We also canary releases under the tag `canary`, containing the latest features a
 
 ## 6. Next steps
 
-- Check out [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.18.0/packages/zimic-interceptor) if you'd like to intercept and mock HTTP requests
+- Check out [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.1/packages/zimic-interceptor) if you'd like to intercept and mock HTTP requests
   during development or in your tests:
 
-  - [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.18.0/packages/zimic-interceptor) provides a flexible and type-safe way to intercept and mock
+  - [`@zimic/interceptor`](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.1/packages/zimic-interceptor) provides a readable and type-safe way to intercept and mock
     HTTP requests. Use your HTTP schema to type your interceptors and create realistic mocks in development and testing.
 
-- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.18.0/examples/README.md).
+- Take a look at our [examples](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.1/examples/README.md).
 
 - Check out the API reference:
 
