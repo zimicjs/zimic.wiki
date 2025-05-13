@@ -95,7 +95,7 @@ const interceptor = createHttpInterceptor<MyServiceSchema>({
 });
 ```
 
-Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/@zimic/http@0.4.1/examples/zimic-with-openapi-typegen) demonstrates how to use
+Our [OpenAPI typegen example](https://github.com/zimicjs/zimic/tree/@zimic/interceptor@0.18.1/examples/zimic-with-openapi-typegen) demonstrates how to use
 `zimic-http typegen openapi` to generate types and use them in your application and interceptors.
 
 ### `zimic-http typegen openapi` comments
