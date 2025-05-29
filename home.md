@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zimicjs/zimic/wiki">Docs</a>
+  <a href="https://zimic.dev">Docs</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
   <a href="#examples">Examples</a>
   <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
@@ -178,4 +178,4 @@ The changelog is available on our [GitHub Releases](https://github.com/zimicjs/z
 
 ## Contributing
 
-Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/zimic-web@0.1.26/CONTRIBUTING.md) to get started!
+Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/zimic-web@0.1.27/CONTRIBUTING.md) to get started!
