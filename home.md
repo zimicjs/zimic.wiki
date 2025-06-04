@@ -178,4 +178,4 @@ The changelog is available on our [GitHub Releases](https://github.com/zimicjs/z
 
 ## Contributing
 
-Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/zimic-web@0.1.34/CONTRIBUTING.md) to get started!
+Interested in contributing to Zimic? Check out our [contributing guide](https://github.com/zimicjs/zimic/tree/zimic-web@0.1.35/CONTRIBUTING.md) to get started!
